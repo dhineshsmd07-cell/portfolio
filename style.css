@@ -1,0 +1,151 @@
+/* Animated Background */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family: Arial, sans-serif;
+    color:white;
+    min-height:100vh;
+    background: linear-gradient(-45deg,#0f2027,#203a43,#2c5364,#4b0082,#1a1a40);
+    background-size:400% 400%;
+    animation:bgAnimation 12s ease infinite;
+    overflow-x:hidden;
+}
+
+/* Background Animation */
+@keyframes bgAnimation{
+    0%{
+        background-position:0% 50%;
+    }
+    50%{
+        background-position:100% 50%;
+    }
+    100%{
+        background-position:0% 50%;
+    }
+}
+
+/* Glowing Circles */
+body::before,
+body::after{
+    content:"";
+    position:fixed;
+    width:300px;
+    height:300px;
+    border-radius:50%;
+    filter:blur(100px);
+    z-index:-1;
+}
+
+body::before{
+    background:#00ffff;
+    top:-80px;
+    left:-80px;
+    animation:move1 8s infinite alternate;
+}
+
+body::after{
+    background:#ff00ff;
+    bottom:-80px;
+    right:-80px;
+    animation:move2 8s infinite alternate;
+}
+
+@keyframes move1{
+    from{
+        transform:translate(0,0);
+    }
+    to{
+        transform:translate(150px,120px);
+    }
+}
+
+@keyframes move2{
+    from{
+        transform:translate(0,0);
+    }
+    to{
+        transform:translate(-150px,-120px);
+    }
+}
+
+/* Navbar */
+nav{
+    background:rgba(255,255,255,0.1);
+    backdrop-filter:blur(10px);
+    padding:15px;
+    position:sticky;
+    top:0;
+}
+
+/* Sections */
+section{
+    background:rgba(255,255,255,0.08);
+    backdrop-filter:blur(12px);
+    margin:25px;
+    padding:25px;
+    border-radius:15px;
+    transition:0.4s;
+}
+
+section:hover{
+    transform:translateY(-8px);
+    box-shadow:0 0 20px cyan;
+}
+
+/* Headings */
+h1,h2{
+    color:#00ffff;
+}
+
+/* Buttons & Links */
+a{
+    color:#00ffff;
+    text-decoration:none;
+    transition:0.3s;
+}
+
+a:hover{
+    color:#ffffff;
+}
+
+/* Skills */
+.skill{
+    background:#00ffff;
+    color:black;
+    display:inline-block;
+    padding:8px 15px;
+    border-radius:20px;
+    margin:5px;
+    font-weight:bold;
+}
+.profile-img{
+    width:220px;
+    height:220px;
+    border-radius:50%;
+    object-fit:cover;
+    border:5px solid cyan;
+    box-shadow:0 0 25px cyan;
+    animation:float 4s ease-in-out infinite;
+}
+
+@keyframes float{
+    0%,100%{
+        transform:translateY(0);
+    }
+    50%{
+        transform:translateY(-15px);
+    }
+}
+.profile-img{
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 5px solid cyan;
+    box-shadow: 0 0 20px cyan;
+}

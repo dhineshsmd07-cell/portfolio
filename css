@@ -1,0 +1,61 @@
+/* FLOATING MOON */
+
+.moon{
+
+position:fixed;
+
+width:180px;
+height:180px;
+
+right:120px;
+top:100px;
+
+
+background:
+
+radial-gradient(
+circle at 35% 35%,
+white,
+#eeeeee 45%,
+#aaa 70%
+);
+
+
+border-radius:50%;
+
+
+box-shadow:
+
+0 0 40px white,
+0 0 100px #c084fc,
+0 0 160px #7c3aed;
+
+
+animation:
+moonMove 6s ease-in-out infinite;
+
+
+z-index:0;
+
+}
+
+
+@keyframes moonMove{
+
+
+0%,100%{
+
+transform:
+translateY(0);
+
+}
+
+
+50%{
+
+transform:
+translateY(40px);
+
+}
+
+}
